@@ -11,3 +11,6 @@ test.cjs
 .env
 *.pvm
 PVM_2026-11_V2.html
+*.key
+*.url
+PVM_Streamlit.html
