@@ -15,7 +15,7 @@ def book(name):
  return w
 def sheet(w,i):
  return w.get_sheet_by_index(i).to_python()
-cust=book('客户清单20261225')
+cust=book('生肉客户清单20261225')
 mat=book('物料清单20261225xlsx')
 ch={r[1]:r[2] for r in sheet(book('分销渠道'),0)[1:] if r[1]}
 cities=['大连','铁岭','蚌埠']
@@ -242,7 +242,7 @@ for src,cols in [(T,['表名','文件名','A','B','D','I 转出数量','J 转出
   line('转调理与调拨',n,col,'按原符号统计，明细原值。调拨 kg、元，转调理单位暂按 kg、元折算，需确认。汇总吨、万元',src)
 line('地图','边界、市省代表点','features.geometry、properties.name / centroid / center','工厂以同名城市代表点示意，蚌埠为城市近似坐标，非厂址或运输路线','100000_full.json、210000_full.json','阿里云 DataV GeoAtlas')
 line('地图','颜色、流线及地区数量','K、工作表、AE、W 或 AC、B、E','仅有销售记录且成功归属的地区计数；区域指标决定颜色，销售额绝对值决定流线宽度')
-line('核查','客户、物料主数据匹配','客户 H/I、物料 A/D/O:P/S:T','同厂客户编码优先生肉，调理品仅补缺，多条再按销售组织区分。销售原始数量和金额不变','客户清单20261225.xlsx、调理品客户清单20261228.xlsx、物料清单20261225xlsx.xlsx / 大连、铁岭、蚌埠')
+line('核查','客户、物料主数据匹配','客户 H/I、物料 A/D/O:P/S:T','同厂客户编码优先生肉，调理品仅补缺，多条再按销售组织区分。销售原始数量和金额不变','生肉客户清单20261225.xlsx、调理品客户清单20261228.xlsx、物料清单20261225xlsx.xlsx / 大连、铁岭、蚌埠')
 gaps=[[loc,n,src,col,'缺源系统名称、导出报表或表号及提取时间','补充系统导出记录'] for loc,n,system,src,col,r in lines if system==sysname]
 def gap(loc,n,src,col,why,ask):
  gaps.append([loc,n,src,col,why,ask])
@@ -317,4 +317,3 @@ q('span').textContent=b.length+' / '+r.length+' 项';q('a').href=n+'.csv';q('a')
 q('article').innerHTML='<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+b.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';q('article').scrollTop=0}
 draw()</script>"""
 (D/'audit.html').write_text(report.replace('DATA',json.dumps(results,ensure_ascii=False).replace('<',r'\u003c')),'utf8')
-

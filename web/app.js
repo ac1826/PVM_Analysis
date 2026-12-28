@@ -305,7 +305,7 @@ function draw() {
             fmt(count, 0),
             fmt(matched, 0),
             fmt(missing, 0),
-            fmt((100 * matched) / count, 2) + "%",
+            (missing ? fmt((100 * matched) / count, 4) : "100") + "%",
           ],
         ],
       ),
