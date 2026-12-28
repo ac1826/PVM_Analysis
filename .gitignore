@@ -1,0 +1,9 @@
+outputs/
+*.xlsx
+*.xls
+*.csv
+*.gz
+__pycache__/
+.venv/
+node_modules/
+test.cjs
