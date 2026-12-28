@@ -1,0 +1,16 @@
+document.querySelector('header').hidden=true
+$('body').innerHTML='<section style="max-width:620px;margin:12vh auto;padding:40px"><div class="logo"><b>PVM</b>　销售经营分析</div><h2>打开 2026 年 11 月看板</h2><p>选择已生成的 PVM_2026-11_V2.html。销售数据只在当前浏览器中读取，刷新后需重新选择。</p><input type="file" accept=".html" id="localReport" aria-label="选择本地看板"><p id="warn" role="alert" class="neg"></p></section>'
+$('localReport').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ try{
+  if(file.size>50000000)throw Error()
+  const packed=(await file.text()).match(/atob\('([A-Za-z0-9+/=]+)'\)/)
+  if(!packed)throw Error()
+  await start(packed[1])
+  document.querySelector('header').hidden=false
+ }catch{
+  if($('warn'))$('warn').textContent='无法读取。请选择受信任的 2026 年 11 月 V2 离线看板文件。'
+ }
+}
+</script></html>

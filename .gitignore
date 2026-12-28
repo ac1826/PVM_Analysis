@@ -7,3 +7,7 @@ __pycache__/
 .venv/
 node_modules/
 test.cjs
+.streamlit/secrets.toml
+.env
+*.pvm
+PVM_2026-11_V2.html
