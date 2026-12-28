@@ -5,8 +5,12 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 report = (root/'outputs/v2/PVM_2026-11_V2.html').read_text('utf8')
-sales, flows, geo, _ = json.loads(gzip.decompress(base64.b64decode(
+sales, flows, geo, _, sources = json.loads(gzip.decompress(base64.b64decode(
     re.search(r"atob\('([A-Za-z0-9+/=]+)'\)", report)[1])))
+
+assert len(sales)==len(sources)
+for row,source in zip(sales,sources):
+    row.append(source)
 
 def groups(rows, i):
     result = defaultdict(list)
@@ -71,6 +75,8 @@ def region(rows,i):
 
 def make(rows):
     obj={'total':stats(rows),'pvm':[bridge(rows),bridge(rows,True)]}
+    missing=sum(r[-1]=='待核对' for r in rows)
+    obj['customers']=[len(rows),len(rows)-missing,missing]
     for k in (0,1,2,3,4,5):
         obj[str(k)]={n:stats(g) for n,g in groups(rows,k).items() if allowed(g)}
     obj['map']=[region(rows,18),region(rows,19)]

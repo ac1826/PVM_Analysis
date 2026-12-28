@@ -22,7 +22,7 @@ h2{font-size:17px;margin:0}h2:before{content:"";display:inline-block;width:4px;h
 div.rank{cursor:default} .mapgrid .rank{cursor:pointer}</style>
 <header><div class="wrap"><div class="title"><div class="flex logo"><span class="mark"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i></span><b>PVM</b> 销售经营分析</div><div class="flex"><span class="tag">2026 年 11 月</span><button onclick="$('src').showModal()">指标口径</button></div></div><nav></nav></div></header>
 <dialog id="src"><div class="title"><h2>指标口径</h2><button onclick="$('src').close()">关闭</button></div>
-<p>销售按 11 月单据日期、净重及选定收入汇总，退货和调整保留原符号。均价按收入除以正的合计净重计算。客户和 SKU 分别按售达方和物料编码去重。</p>
+<p>销售按 11 月单据日期、净重及选定收入汇总，退货和调整保留原符号。均价按收入除以正的合计净重计算。客户和 SKU 分别按售达方和物料编码去重。客户主档按工厂和客户编码匹配，生肉优先，调理品补缺。未匹配订单保留在销售统计中。</p>
 <p>内部流转单列，不并入销售。地图按销售归属统计，流向仅示意。分组少于 5 行或不足 2 个客户时不单独显示，汇总保留这些交易。区域 PVM 在各区内独立计算。</p></dialog>
 <main><div id="filters" class="filters">
 <select id="city" aria-label="工厂"><option>全部工厂</option><option>大连</option><option>铁岭</option><option>蚌埠</option></select>
@@ -152,6 +152,10 @@ function draw(){
  if(tab===1)body=mapPage()
  if(tab===2)body=bridge()
  if(tab===3)body+=statsTable('产品大类',A[4])+statsTable('产品细类',A[5])
+ if(tab===4){
+  const [count,matched,missing]=A.customers
+  body+=box('客户主档匹配',table(['销售行数','已匹配行数','待核对行数','匹配率'],[[fmt(count,0),fmt(matched,0),fmt(missing,0),fmt(100*matched/count,2)+'%']]),'同厂同编码以生肉为准，调理品补缺')
+ }
  if(tab===4)body+=box('客户集中度',Object.keys(A.share).length?table(['客户范围','收入占比'],Object.entries(A.share).map(([n,x])=>['前 '+n+' 家',fmt(x,1)+'%'])):'<p>客户数不足，不单列。</p>')+statsTable('通路表现',A[3])
  if(tab===5)body+=statsTable('工厂对标',A[1])+statsTable('业务构成',A[2])
  if(tab===6)body=box('月度内部流转',table(['工厂','业务','净量 / 吨'],internal.filter(r=>$('city').value==='全部工厂'||r[0]===$('city').value).map(([c,k,x])=>[c,k,fmt(x)])))+note('不计入销售。调拨少于 5 行时不单列，大连未提供调拨表。转调理数量暂按千克折算。')
