@@ -37,8 +37,8 @@ python audit.py "D:\输入目录"
 
 地图基于销售地区文本。辽宁按城市拆分，无法定位的值独立统计。区域 PVM 在地区内独立配对，其分项不应替代全局拆解。转调理按月展示，单位尚待确认。源系统名称和报表编号不能从导出文件确定。安装 Node Playwright 及 Edge 后可用 node smoke.cjs 验证页面。
 
-## Streamlit
+## Streamlit 公开分析版
 
-Community Cloud 入口为 main 分支的 streamlit_app.py。授权链接会直接打开 V2 经营总览，刷新无需选择文件。应用从 report.enc 读取加密快照，使用授权链接中的访问凭据解密，不缓存明文。完整链接包含密钥，能访问和导出全部交易，仅限授权人员使用。请勿将链接提交到代码仓库、公开分享或写入日志。访问地址可能保留在浏览器历史及服务访问记录里。
+Community Cloud 从 main 分支的 streamlit_app.py 打开经营总览，不需要选择文件或访问参数。与上文内部离线版不同，线上只读取 analytics.json.gz 中的汇总分析结果，不提供数据导出、客户名单或单据查询。公开显示的汇总值也可被复制。销售分组少于五行或不足两名客户时不单列，内部流转少于五行不单列。月度总数保留这些记录，分组显示合计可能不同。PVM 支持上下半月和末两周比较。
 
-本机已生成 V2 报告时，安装 requirements.txt 后运行 .\start_local.ps1，打开 http://127.0.0.1:8501 。只允许本机回环启动自动加载本地文件。
+更新时在本地生成并核验 V2 离线版，然后运行 python publish_summary.py。复核汇总快照后更新 analytics.json.gz，不提交原始数据和内部离线报告。安装 requirements.txt 后运行 streamlit run streamlit_app.py 即可预览。

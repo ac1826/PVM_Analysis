@@ -1,0 +1,168 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVM · 2026 年 11 月经营分析</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5fb;color:#112e50;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid #dae5ef}main,.wrap{max-width:1580px;margin:auto;padding:0 3.2%}
+.flex,nav,.filters,.title{display:flex;align-items:center;gap:10px}.title{justify-content:space-between;flex-wrap:wrap}
+.logo{padding:16px 0;font-size:19px;font-weight:700}.logo b{letter-spacing:1px;color:#145dc5;font-size:23px}.mark{display:flex;align-items:end;justify-content:center;gap:3px;background:#145dc5;border-radius:10px;width:36px;height:36px;padding:8px}.mark i{background:white;width:4px;border-radius:2px}
+small,.muted,footer{color:#647c97;font-size:12px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #d5e1ef;border-radius:7px;padding:7px 11px;max-width:100%;cursor:pointer}
+button:hover,select:hover,input:hover{border-color:#3476db;color:#1258b8}button.primary{color:white;background:#135ac2;border-color:#135ac2}nav{overflow:auto;gap:26px}nav button{white-space:nowrap;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 2px;color:#526b88;font-weight:600}nav .on{color:#1258b8;border-color:#1258b8}
+.filters{flex-wrap:wrap;margin:18px 0;gap:9px;font-size:13px}.filters select{max-width:155px}.filters input{width:145px}#city{font-weight:600;color:#1157ac}
+.grid,.cards{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:1.8fr 1fr}.half{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+section{background:white;border-radius:14px;min-width:0;border:1px solid #e0e9f3;box-shadow:0 4px 14px #28487205;padding:20px 22px;margin-bottom:16px}.grid section,.cards section{margin:0}
+.cards section{position:relative;overflow:hidden;padding:16px 19px}.cards section:first-child{background:linear-gradient(125deg,#0c438f,#1968d6);color:white;border:none}.cards section:first-child small{color:#d2e6ff}
+.big{font-size:clamp(23px,2vw,33px);line-height:1.6;font-weight:650;letter-spacing:-.6px}.spark{position:absolute;bottom:13px;right:13px;width:36%;height:30px}
+h2{font-size:17px;margin:0}h2:before{content:"";display:inline-block;width:4px;height:16px;background:#1b69d6;border-radius:4px;vertical-align:-2px;margin-right:9px}
+.plot{width:100%;display:block;margin-top:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:13px}td,th{padding:11px 13px;border-bottom:1px solid #ecf1f7}th{color:#59708c;background:#f3f7fc;font-weight:500}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f1f7ff}.scroll{margin-top:13px;max-height:540px}th{position:sticky;top:0}
+.pos{color:#00836d}.neg{color:#bf4539}.tag{border-radius:6px;padding:4px 8px;color:#155ebd;background:#eaf3ff;font-size:12px}
+.rank{display:block;border:0;width:100%;text-align:left;padding:10px 0;background:none}.rank span:first-child{max-width:70%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.track{background:#edf3fa;height:8px;border-radius:6px;margin-top:7px}.track i{display:block;height:100%;border-radius:6px;background:#2774db}
+.note{background:#e6effb;border-radius:10px;padding:12px 17px;color:#35577d;margin-bottom:16px;font-size:13px}.hit{cursor:default}.hit:hover{fill:#226ac615}.link{padding:0;border:0;background:none;color:#175fb5}.pager{margin-top:14px;justify-content:end}footer{text-align:center;padding:12px 0 28px}#tip{background:#102f51;color:white;position:fixed;pointer-events:none;padding:10px 14px;border-radius:8px;display:none;z-index:3}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.cards section:first-child:nth-last-child(odd){grid-column:span 2}.logo{font-size:16px}.plot{min-width:600px}.graph{overflow:auto}section{padding:15px}.filters>*{flex:1 1 105px}.filters select{max-width:100%}nav{gap:18px}.cards{gap:9px}.logo b{font-size:18px}.spark{width:29%}}
+[hidden]{display:none!important}.maptools{margin-bottom:14px;flex-wrap:wrap}.atlas{width:100%;max-height:585px;display:block;background:#f7faff;border-radius:12px;margin:12px 0}.region{cursor:pointer}.region:hover{stroke:#082e67;stroke-width:2.2;filter:brightness(.9)}.mapgrid .rank{padding:6px 0}.mapgrid .track{height:5px}.mapgrid section{padding:16px 20px}dialog{width:96%;max-width:1450px;border:0;border-radius:15px;color:#14314d;padding:22px}dialog::backdrop{background:#09213f66}dialog td,dialog th{text-align:left;white-space:normal;min-width:110px}dialog td:last-child{min-width:220px}dialog tr:nth-child(even){background:#f5f8ff}.maptools button{font-size:13px}.title .flex{flex-wrap:wrap}nav{gap:21px}a{color:#1459ba}
+div.rank{cursor:default} .mapgrid .rank{cursor:pointer}</style>
+<header><div class="wrap"><div class="title"><div class="flex logo"><span class="mark"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i></span><b>PVM</b> 销售经营分析</div><div class="flex"><span class="tag">2026 年 11 月</span><button onclick="$('src').showModal()">指标口径</button></div></div><nav></nav></div></header>
+<dialog id="src"><div class="title"><h2>指标口径</h2><button onclick="$('src').close()">关闭</button></div>
+<p>销售按 11 月单据日期、净重及选定收入汇总，退货和调整保留原符号。均价按收入除以正的合计净重计算。客户和 SKU 分别按售达方和物料编码去重。</p>
+<p>内部流转单列，不并入销售。地图按销售归属统计，流向仅示意。分组少于 5 行或不足 2 个客户时不单独显示，汇总保留这些交易。区域 PVM 在各区内独立计算。</p></dialog>
+<main><div id="filters" class="filters">
+<select id="city" aria-label="工厂"><option>全部工厂</option><option>大连</option><option>铁岭</option><option>蚌埠</option></select>
+<select id="kind" aria-label="业务"><option>全部业务</option><option>生肉</option><option>调理品</option></select>
+<select id="revenue" aria-label="收入"><option value="14">收入-折让</option><option value="15">净收入</option></select>
+<button id="reset">重置</button></div><div id="body">正在载入经营总览…</div></main>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=(n,k=2)=>Number.isFinite(n)?n.toLocaleString('zh-CN',{minimumFractionDigits:k,maximumFractionDigits:k}):'—', money=n=>fmt(n/1e4), price=(a,q)=>q>0?a/q:NaN
+
+let views,geo,internal,A,tab=0,mode=0,field=0,metric=0,actions=[],ln=false,selected='',late=0
+const pages=['经营总览','销售地图','PVM 差异','产品分析','客户与通路','三地对标','转调理与调拨']
+const act=fn=>'onclick="run('+ (actions.push(fn)-1)+')"'
+function run(i){actions[i]();draw()}
+function title(name,extra=''){return '<div class="title"><h2>'+name+'</h2>'+(extra?'<small>'+extra+'</small>':'')+'</div>'}
+const box=(n,s,e='')=>'<section>'+title(n,e)+s+'</section>',note=s=>'<div class="note">'+s+'</div>'
+const table=(h,r)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function spark(v,c){if(v.length<2)return "";let lo=Math.min(...v),hi=Math.max(...v);return '<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+v.map((x,i)=>[i*99/(v.length-1||1),29-25*(x-lo)/(hi-lo||1)].join(',')).join(' ')+'"/></svg>'}
+function cards(a){return '<div class="cards">'+a.map(([l,v,u,s],i)=>'<section>'+l+'<div class="big">'+v+'</div><small>'+u+'</small>'+(s?spark(s,i?i===2?'#009980':'#2b78df':'#9bd8ff'):'')+'</section>').join('')+'</div>'}
+function svg(s,h=262){return '<div class="graph"><svg class="plot" viewBox="0 0 800 '+h+'" font-size="12" fill="#637b97">'+s+'</svg></div>'}
+const txt=(x,y,v,c='#607895',a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'">'+v+'</text>'
+function trend(){
+ let values=Array.from({length:30},(_,i)=>[i+1,A[0][i+1]?.[metric?0:1]??NaN,A[0][i+1]?.[2]??NaN])
+ let low=Math.min(0,...values.map(x=>x[1]).filter(Number.isFinite)),high=Math.max(1,...values.map(x=>x[1]).filter(Number.isFinite))*1.06
+ let prices=values.map(x=>x[2]).filter(Number.isFinite),pmax=Math.max(1,...prices)*1.08,pmin=Math.min(pmax*.8,...prices);pmin-=Math.max(.01,Math.abs(pmin)*.08)
+ let s='',w=690/values.length,y=n=>220-196*(n-low)/(high-low),prev
+ for(let j=0;j<=4;j++){let py=220-49*j;s+='<path stroke="#e5edf6" stroke-dasharray="4 4" d="M55 '+py+'h690"/>'+txt(46,py+4,fmt(low+j*(high-low)/4,high<5?2:0),undefined,'end')+txt(755,py+4,fmt(pmin+j*(pmax-pmin)/4,1),'#008577','start')}
+ values.forEach(([d,v,p],i)=>{
+ let x=55+w*(i+.5),py=220-196*(p-pmin)/(pmax-pmin),bw=Math.min(38,w*.61)
+ s+=txt(x,244,d)
+ if(Number.isFinite(v))s+='<rect rx="3" fill="'+(v<0?'#c24d40':'#4085e4')+'" x="'+(x-bw/2)+'" y="'+Math.min(y(v),y(0))+'" width="'+bw+'" height="'+Math.abs(y(v)-y(0))+'"/>'
+ if(Number.isFinite(p)){if(prev)s+='<path stroke="#009884" stroke-width="2.6" d="M'+prev+' L'+x+' '+py+'"/>';s+='<circle cx="'+x+'" cy="'+py+'" r="3.5" fill="#009884" stroke="white"/>';prev=x+' '+py}else prev=null
+ s+='<rect class="hit" fill="transparent" x="'+(x-w/2)+'" y="5" width="'+w+'" height="248"><title>11 月 '+d+' 日　'+(Number.isFinite(v)?fmt(v)+(metric?' 万元':' 吨')+'　均价 '+fmt(p)+' 元/kg':'未单列')+'</title></rect>'
+ })
+ return box('每日销售趋势',svg(s),'<span style="color:#216ccc">■ '+(metric?'收入（万元）':'净重（吨）')+'</span>　<span class="pos">● 均价（元/kg）</span>')
+}
+
+function statsTable(name,groups){
+ const items=Object.entries(groups).sort((a,b)=>b[1][metric]-a[1][metric])
+ return box(name,items.length?table(['分组','收入 / 万元','净重 / 吨','均价 / 元/kg','客户数','SKU 数'],items.map(([k,r])=>[esc(k),...r.map((x,i)=>fmt(x,i>2?0:2))])):'<p>该范围没有可单列的汇总。</p>')
+}
+function ranking(name,groups){
+ let items=Object.entries(groups).sort((a,b)=>b[1][metric]-a[1][metric]).slice(0,8)
+ const max=Math.max(1,...items.map(x=>Math.abs(x[1][metric])))
+ return box(name,items.map(([n,s],i)=>'<div class="rank"><div class="title"><span>'+esc(n)+'</span><b>'+fmt(s[metric])+'</b></div><div class="track"><i style="background:'+['#1464cb','#008f80','#7198df'][i%3]+';width:'+Math.abs(s[metric])*100/max+'%"></i></div>'+(name==='工厂表现'?'<small>均价 '+fmt(s[2])+' 元/kg　收入占比 '+fmt(s[0]/A.total[0]*100,1)+'%</small>':'')+'</div>').join('')||'<p>无可单列分组</p>',metric?'吨':'万元')
+}
+function bridge(){
+ let tools='<div class="filters"><button '+act(()=>late=0)+' class="'+(!late?'primary':'')+'">1–15 日 对比 16–30 日</button><button '+act(()=>late=1)+' class="'+(late?'primary':'')+'">17–23 日 对比 24–30 日</button></div>'
+ if(!A.pvm[late])return tools+note('可比记录不足')
+ let [begin,end,delta,...effects]=A.pvm[late].map(x=>x*10000)
+ let names=['销量 V','结构 M','价格 P','新增','退出','退货及调整'],steps=[begin,...effects,end],bars=[],val=0
+ steps.forEach((v,i)=>{if(i===7)val=0;bars.push([val,val+v]);val+=v})
+ let max=Math.max(...bars.flat(),1),min=Math.min(...bars.flat()),y=x=>205-165*(x-min)/(max-min)
+ let s='<path stroke="#d9e5ef" d="M3 '+y(0)+'H795"/>'
+ bars.forEach(([u,v],i)=>{let x=i*100+18,c=i===0||i===7?'#1b64ca':v>=u?'#009681':'#c65348'
+ s+='<rect x="'+x+'" y="'+Math.min(y(u),y(v))+'" width="64" height="'+Math.max(1,Math.abs(y(u)-y(v)))+'" rx="3" fill="'+c+'"/>'+txt(x+32,Math.min(y(u),y(v))-9,(i>0&&i<7&&v>u?'+':'')+money(v-u),c)+txt(x+32,230,['基期',...names,'本期'][i])
+ if(i<7)s+='<path stroke="#8aa2bd" stroke-dasharray="3 3" d="M'+(x+64)+' '+y(v)+'h36"/>'
+ })
+
+ return tools+cards([['基期收入',money(begin),'万元'],['本期收入',money(end),'万元'],['收入变化',money(delta),'万元']])+box('收入变动瀑布图',svg(s,245),'万元 · 绿色增加 / 红色减少')+box('变动贡献',table(names,[effects.map(e=>'<span class="'+(e<0?'neg':'pos')+'">'+money(e)+'</span>')]),'万元')+note('按工厂、业务和物料配对正净重 OR 单据，其他单据与非正净重单列。新增与退出按所选两期判断。')
+}
+const mapNames=['销售收入（万元）','销售净重（吨）','均价（元/kg）','客户数','SKU 数','收入变化（万元）','销量贡献（万元）','结构贡献（万元）','价格贡献（万元）']
+
+function chooseRegion(n){if(n==='辽宁省'){ln=true;selected=''}else selected=n}
+function mapPage(){
+ const shape=geo[+ln],dim=mode===1?0:field
+ const buckets=Object.entries(A.map[+ln]).map(([n,g])=>[n,g,dim<5?g[0][dim]:g[1]?.[dim-3]])
+ const known=buckets.filter(([n])=>shape.some(x=>x[0]===n))
+ const dict=new Map(known.map(([n,g,v])=>[n,v]))
+ const max=Math.max(.001,...Array.from(dict.values()).filter(Number.isFinite).map(Math.abs))
+ const show=v=>Number.isFinite(v)?fmt(v,dim===3||dim===4?0:2):'无可比值'
+ const color=v=>!Number.isFinite(v)?'#e5ebf2':v===0?'#ccdfea':(v<0?['#ffd8c8','#fba58c','#ed7056','#b13d34']:mode===2?['#b3e6d9','#6fcab1','#19997a','#05705e']:['#c1defe','#82b6f7','#468ae4','#1456b3'])[Math.min(3,Math.floor(4*Math.sqrt(Math.abs(v)/max)))]
+ let tools=['区域分布','工厂流向','区域 PVM'].map((n,i)=>'<button class="'+(mode===i?'primary':'')+'" '+act(()=>{mode=i;selected="";field=i===2?5:0})+'>'+n+'</button>').join('')
+ if(mode!==1)tools+='<select id="mapField" aria-label="地图指标" onchange="field=+this.value;draw()">'+mapNames.map((n,i)=>(mode===2?i>4:i<5)?'<option value="'+i+'" '+(dim===i?'selected':'')+'>'+n+'</option>':'').join('')+'</select>'
+
+ if(ln)tools+='<button '+act(()=>{ln=false;selected=""})+'>返回全国</button>'
+ let head='<div class="flex maptools">'+tools+'</div>'
+ if(mode===2)head+=note('11 月 16–30 日对比 1–15 日，按区域独立拆分。')
+ const pick=buckets.find(x=>x[0]===selected)
+ if(pick)head+=statsTable(selected,{[selected]:pick[1][0]})
+ const proj=([x,y])=>ln?[(x-118.3)*78+48,(43.9-y)*92+15]:[(x-72)*11.5+10,(54.5-y)*12.6+12]
+ const xy=p=>proj(p).map(x=>+x.toFixed(1))
+ const path=polys=>polys.map(poly=>poly.map(ring=>'M'+ring.map(p=>xy(p).join(',')).join('L')+'Z').join('')).join('')
+ let svgMap='',labels='',arcs=''
+ const anchors={'大连':geo[1].find(x=>x[0]==='大连市')[1],'铁岭':geo[1].find(x=>x[0]==='铁岭市')[1],'蚌埠':geo[2].find(x=>x[0]==='蚌埠市')[1]}
+ const colors={'大连':'#1161c5','铁岭':'#008870','蚌埠':'#cf6314'}
+ for(const [n,p,polys] of shape){
+ let value=dict.get(n),has=dict.has(n)
+ let titleText=n+'　'+(has?mapNames[dim]+' '+show(value):'未单列')
+ svgMap+='<path fill-rule="evenodd" d="'+path(polys)+'" fill="'+(n?(mode===1&&has?'#dbeaff':color(value)):'#93a8bd')+'" stroke="'+(n?'#fff':'#7b91ad')+'" stroke-width="1" '+(has?'class="region" data-name="'+esc(n)+'" '+act(()=>chooseRegion(n)):'')+'>'+(n?'<title>'+esc(titleText)+'</title>':'')+'</path>'
+ if(!p||!n)continue
+ let [x,y]=xy(p)
+ if(mode!==1&&(ln||has)&&!['香港特别行政区','天津市','上海市','北京市'].includes(n)){
+ let name=ln?n.slice(0,-1):n.slice(0,/^(黑龙江|内蒙古)/.test(n)?3:2)
+ labels+=txt(x,y+4,name,Math.abs(value)/max>.56?'white':'#23425c')
+ }
+ if(mode===1&&has){
+ for(let [c,g] of Object.entries(known.find(v=>v[0]===n)[1][2])){
+ let [u,v]=xy(anchors[c]),amt=g
+ if(ln&&c==='蚌埠'){u=125;v=525}
+ let bend=Math.max(18,Math.hypot(x-u,y-v)*.21)
+ let d='M'+u+','+v+' Q'+((x+u)/2+bend)+','+((y+v)/2-bend)+' '+x+','+y
+ arcs+='<path d="'+d+'" stroke="'+colors[c]+'" fill="none" opacity=".75" stroke-width="'+(1+Math.min(7,6*Math.sqrt(Math.abs(amt)/(max||1))))+'"><title>'+c+' → '+n+'　'+money(amt*10000)+' 万元</title></path><circle fill="'+colors[c]+'" r="2.6"><animateMotion dur="3s" repeatCount="indefinite" path="'+d+'"/></circle>'
+ }
+ arcs+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#294971"/>'
+ }
+ }
+ if(mode===1)for(let c of new Set(known.flatMap(x=>Object.keys(x[1][2])))){
+ let [u,v]=ln&&c==='蚌埠'?[125,525]:xy(anchors[c])
+ labels+='<circle cx="'+u+'" cy="'+v+'" r="6" stroke="white" stroke-width="2" fill="'+colors[c]+'"/>'+txt(u+10,v-8,c+(ln&&c==='蚌埠'?'（省外）':''),colors[c],'start')
+ }
+ const map='<svg viewBox="0 0 760 '+(ln?580:685)+'" class="atlas" font-size="13">'+svgMap+'<g pointer-events="none">'+arcs+labels+'</g></svg>'
+ const legend=!known.length?"当前记录无可定位地区。":mode===1?'蓝色为大连，绿色为铁岭，橙色为蚌埠。线宽表示收入绝对值，走向仅示意销售归属。':(mode===2?'绿色增加，红色减少。灰色未单列或缺少可比期。':'蓝色越深数值越大，负值用红色，灰色未单列或均价不可算。')+' 最大绝对值 '+show(max)
+ let list=known.filter(x=>Number.isFinite(x[2])).sort((a,b)=>b[2]-a[2])
+ let ranks=list.slice(0,10).map(([n,g,v],i)=>'<button class="rank" '+act(()=>chooseRegion(n))+'><div class="title"><span>'+ (i+1)+'　'+n+'</span><b>'+show(v)+'</b></div><div class="track"><i style="width:'+100*Math.abs(v)/(max||1)+'%;background:'+color(v)+'"></i></div></button>').join('')
+
+ return head+'<div class="grid mapgrid">'+box(ln?'辽宁销售分布':'全国销售分布',map+'<small>'+legend+'</small>',mapNames[dim])+box('区域排名 TOP 10',ranks||note('没有可单列地区'),mapNames[dim])+'</div>'+note('覆盖 '+A.coverage[+ln][0]+' 个'+(ln?'城市':'省级地区')+'，待归属 '+A.coverage[+ln][1]+' 行。点击辽宁查看城市。小样本区域不单列。地图来自 DataV GeoAtlas。')+statsTable('区域汇总',Object.fromEntries(buckets.map(([n,g])=>[n,g[0]])))
+}
+function draw(){
+ actions=[]
+ A=views[[$('revenue').value,$('city').value,$('kind').value].join('-')]
+ document.querySelector('nav').innerHTML=pages.map((n,i)=>'<button class="'+(tab===i?'on':'')+'" '+act(()=>{tab=i;selected=''})+'>'+n+'</button>').join('')
+ $('kind').hidden=$('revenue').hidden=tab===6
+ const kpi=cards(['销售收入','销售净重','加权均价','往来客户','销售 SKU'].map((n,i)=>[n,fmt(A.total[i],i>2?0:2),['万元','吨','元 / kg','售达方 · 家','物料 · 个'][i],Object.values(A[0]).map(x=>x[i]).filter(Number.isFinite)]))
+ let body=kpi+'<div class="note title"><span>11 月 1–30 日　·　'+$('city').value+'　·　'+$('kind').value+'　·　'+$('revenue').selectedOptions[0].textContent+'</span><button class="link" '+act(()=>metric=1-metric)+'>切换为按'+(metric?'收入':'销量')+'排名</button></div>'
+ if(tab===0)body+='<div class="grid">'+trend()+ranking('工厂表现',A[1])+'</div><div class="grid half">'+ranking('产品大类',A[4])+ranking('销售通路',A[3])+'</div>'
+ if(tab===1)body=mapPage()
+ if(tab===2)body=bridge()
+ if(tab===3)body+=statsTable('产品大类',A[4])+statsTable('产品细类',A[5])
+ if(tab===4)body+=box('客户集中度',Object.keys(A.share).length?table(['客户范围','收入占比'],Object.entries(A.share).map(([n,x])=>['前 '+n+' 家',fmt(x,1)+'%'])):'<p>客户数不足，不单列。</p>')+statsTable('通路表现',A[3])
+ if(tab===5)body+=statsTable('工厂对标',A[1])+statsTable('业务构成',A[2])
+ if(tab===6)body=box('月度内部流转',table(['工厂','业务','净量 / 吨'],internal.filter(r=>$('city').value==='全部工厂'||r[0]===$('city').value).map(([c,k,x])=>[c,k,fmt(x)])))+note('不计入销售。调拨少于 5 行时不单列，大连未提供调拨表。转调理数量暂按千克折算。')
+ $('body').innerHTML=body
+}
+$('filters').onchange=()=>{selected='';draw()}
+$('reset').onclick=()=>{document.querySelectorAll('#filters select').forEach(s=>s.selectedIndex=0);mode=field=metric=late=0;ln=false;selected='';draw()}
+async function start(){
+ let packed=Uint8Array.from(atob('PAYLOAD'),c=>c.charCodeAt(0))
+ ;[views,geo,internal]=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ draw()
+}
+start().catch(()=>{$('body').textContent='看板加载失败，请刷新或使用新版浏览器。'})
+</script></html>
