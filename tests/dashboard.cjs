@@ -102,6 +102,15 @@ const [months] = JSON.parse(
     await nav(1);
     await l(".region").first().waitFor();
     await snap("mapdark");
+    await l(".mapgrid .rank").first().hover();
+    assert.equal(await l(".region.linked").count(), 1);
+    await click('[data-scale="1"]');
+    assert(
+      await l(".mapscroll").evaluate((e) => e.scrollWidth > e.clientWidth),
+    );
+    await click('[data-scale="0"]');
+    assert.equal(await l(".atlas.enlarged").count(), 0);
+    assert(await l(".mapkey").isVisible());
     await click('[data-name="辽宁省"]');
     await f.getByText("返回全国", { exact: true }).waitFor();
     await f.getByText("工厂流向", { exact: true }).click();

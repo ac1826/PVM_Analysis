@@ -175,13 +175,25 @@ document.onkeydown = (e) => {
     }
   }
 };
+let activeRegion;
+function highlight(name) {
+  if (activeRegion === name) return;
+  activeRegion = name;
+  for (const el of document.querySelectorAll(".mapgrid .region,.mapgrid .rank"))
+    el.classList.toggle(
+      "linked",
+      !!name && (el.dataset.name || el.dataset.link) === name,
+    );
+}
 function tooltip(e) {
   const t = e.target,
     tip = $("tip");
-  tip.hidden = !t.matches(".hit");
+  const target = t.closest(".region,.active-place,.mapgrid .rank");
+  highlight(target?.dataset.name || target?.dataset.link);
+  tip.hidden = !t.matches(".hit") && !target?.matches(".region,.active-place");
   if (tip.hidden) return;
-  const b = t.getBoundingClientRect();
-  tip.textContent = t.getAttribute("aria-label");
+  const b = (target || t).getBoundingClientRect();
+  tip.textContent = (target || t).getAttribute("aria-label");
   tip.style.left =
     Math.max(
       4,
@@ -193,6 +205,13 @@ function tooltip(e) {
 for (const ev of ["pointermove", "pointerdown", "focusin"])
   document.addEventListener(ev, tooltip);
 document.addEventListener("pointerout", (e) => {
+  if (
+    e.target.closest(".region,.active-place,.mapgrid .rank") &&
+    !e.relatedTarget?.closest?.(".region,.active-place,.mapgrid .rank")
+  ) {
+    highlight(null);
+    $("tip").hidden = true;
+  }
   if (e.pointerType === "mouse" && e.target.matches(".hit"))
     $("tip").hidden = true;
 });
