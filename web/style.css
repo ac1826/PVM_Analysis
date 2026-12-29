@@ -1009,12 +1009,6 @@ th[aria-sort="descending"] {
     transition: none !important;
   }
 }
-.waterfall {
-  overflow: auto;
-}
-.waterfall svg {
-  min-width: 690px;
-}
 #tip {
   max-width: 95vw;
 }

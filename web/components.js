@@ -25,12 +25,10 @@ let views,
   metric = 0,
   actions = [],
   ln = false,
-  selected = "",
-  late = 0;
+  selected = "";
 const pages = [
   "经营总览",
   "销售地图",
-  "PVM 差异",
   "产品分析",
   "客户与通路",
   "工厂对标",

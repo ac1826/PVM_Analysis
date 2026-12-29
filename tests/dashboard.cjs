@@ -114,11 +114,11 @@ const [months] = JSON.parse(
     await click('[data-name="辽宁省"]');
     await f.getByText("返回全国", { exact: true }).waitFor();
     await f.getByText("工厂流向", { exact: true }).click();
-    await f.getByText("区域 PVM", { exact: true }).click();
-    await l("#mapField").selectOption("8");
+    assert.equal(await l("#body .segments button").count(), 2);
+    assert.equal(await l("#rail nav button").count(), 6);
+    await f.getByText("区域分布", { exact: true }).click();
+    assert.equal(await l("#mapField option").count(), 5);
     await nav(2);
-    await click("#body .segments button:last-child");
-    await nav(3);
     const t = l("[data-stats]").last();
     await t.locator("input[type=search]").fill("zzzzz");
     await t.locator("[data-clear]").click();
@@ -143,19 +143,19 @@ const [months] = JSON.parse(
     await l("#tip").waitFor();
     for (const width of [390, 320, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 844 });
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < 6; i++) {
         if (width <= 900) {
           await click("#collapse");
           await click('#drawer [data-view="' + i + '"]');
         } else await nav(i);
         await check();
         if (width === 390 && i === 0) await snap("phone");
-        if (i === 6) assert(await l("#kind").isHidden());
+        if (i === 5) assert(await l("#kind").isHidden());
       }
     }
     assert.equal(await l("[download]").count(), 0);
     assert.deepEqual(errors, []);
-    console.log("7 pages x 5 widths passed");
+    console.log("6 pages x 5 widths passed");
   } finally {
     await b.close();
   }

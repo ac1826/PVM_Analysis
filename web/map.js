@@ -6,10 +6,6 @@ const mapNames = [
   "均价（元/kg）",
   "客户数",
   "SKU 数",
-  "收入变化（万元）",
-  "销量贡献（万元）",
-  "结构贡献（万元）",
-  "价格贡献（万元）",
 ];
 
 function chooseRegion(n) {
@@ -24,7 +20,7 @@ function mapPage() {
   const buckets = Object.entries(A.map[+ln]).map(([n, g]) => [
     n,
     g,
-    dim < 5 ? g[0][dim] : g[1]?.[dim - 3],
+    g[0][dim],
   ]);
   const known = buckets.filter(([n]) => shape.some((x) => x[0] === n));
   const dict = new Map(known.map(([n, g, v]) => [n, v]));
@@ -33,11 +29,8 @@ function mapPage() {
     ...Array.from(dict.values()).filter(Number.isFinite).map(Math.abs),
   );
   const show = (v) =>
-    Number.isFinite(v) ? fmt(v, dim === 3 || dim === 4 ? 0 : 2) : "无可比值";
-  const positive =
-    mode === 2
-      ? ["#b5eddc", "#5bcba9", "#09816b", "#03594e"]
-      : ["#bddcff", "#77b6ff", "#306dd0", "#123f99"];
+    Number.isFinite(v) ? fmt(v, dim === 3 || dim === 4 ? 0 : 2) : "暂无数据";
+  const positive = ["#bddcff", "#77b6ff", "#306dd0", "#123f99"];
   const negative = ["#ffd7c6", "#ff9c7d", "#c94a39", "#8c2432"];
   const color = (v) =>
     !Number.isFinite(v)
@@ -76,7 +69,7 @@ function mapPage() {
     鞍山市: [0, -2],
     吉林省: [-3, -4],
   };
-  let tools = ["区域分布", "工厂流向", "区域 PVM"]
+  let tools = ["区域分布", "工厂流向"]
     .map(
       (n, i) =>
         '<button aria-pressed="' +
@@ -85,7 +78,7 @@ function mapPage() {
         act(() => {
           mode = i;
           selected = "";
-          field = i === 2 ? 5 : 0;
+          field = 0;
         }) +
         ">" +
         n +
@@ -98,15 +91,13 @@ function mapPage() {
       '<select id="mapField" aria-label="地图指标">' +
       mapNames
         .map((n, i) =>
-          (mode === 2 ? i > 4 : i < 5)
-            ? '<option value="' +
+          '<option value="' +
               i +
               '" ' +
               (dim === i ? "selected" : "") +
               ">" +
               n +
-              "</option>"
-            : "",
+              "</option>",
         )
         .join("") +
       "</select>";
@@ -119,24 +110,9 @@ function mapPage() {
         selected = "";
       }) +
       ">返回全国</button>";
-  let head = '<div class="tools">' + tools + "</div>";
-  if (mode === 2)
-    head += note(
-      monthLabel + " 16–" + days + " 日对比 1–15 日，按区域独立拆分。",
-    );
+  const head = '<div class="tools">' + tools + "</div>";
   const pick = buckets.find((x) => x[0] === selected);
-  let details = "";
-  if (pick)
-    details =
-      mode === 2
-        ? box(
-            esc(selected),
-            table(mapNames.slice(5), [
-              mapNames.slice(5).map((_, i) => fmt(pick[1][1]?.[i + 2])),
-            ]),
-            "万元",
-          )
-        : statsTable(selected, { [selected]: pick[1][0] });
+  const details = pick ? statsTable(selected, { [selected]: pick[1][0] }) : "";
   const proj = ([x, y]) =>
     ln
       ? [(x - 118.3) * 78 + 48, (43.9 - y) * 92 + 15]
@@ -188,7 +164,7 @@ function mapPage() {
       show(value) +
       (mode === 1
         ? "\n" +
-          Object.entries(A.map[+ln][n]?.[2] || {})
+          Object.entries(A.map[+ln][n]?.[1] || {})
             .map(([c, x]) => c + " " + fmt(x) + " 万元")
             .join("\n")
         : "") +
@@ -288,7 +264,7 @@ function mapPage() {
       labels += txt(tx, ty + 5, name, ink) + "</g>";
     }
     if (mode === 1 && has) {
-      for (let [c, g] of Object.entries(known.find((v) => v[0] === n)[1][2])) {
+      for (let [c, g] of Object.entries(known.find((v) => v[0] === n)[1][1])) {
         let [u, v] = xy(anchors[c]),
           amt = g;
         if (ln && ["沧州", "蚌埠", "津京商超"].includes(c)) {
@@ -332,7 +308,7 @@ function mapPage() {
     }
   }
   if (mode === 1)
-    for (let c of new Set(known.flatMap((x) => Object.keys(x[1][2])))) {
+    for (let c of new Set(known.flatMap((x) => Object.keys(x[1][1])))) {
       let [u, v] =
         ln && ["沧州", "蚌埠", "津京商超"].includes(c)
           ? [125, c === "津京商超" ? 420 : c === "沧州" ? 355 : 525]
@@ -375,14 +351,14 @@ function mapPage() {
       ? "当前范围没有可单列的地区或可比值。"
       : mode === 1
         ? Object.entries(colors)
-            .filter(([c]) => known.some((x) => c in x[1][2]))
+            .filter(([c]) => known.some((x) => c in x[1][1]))
             .map(([c, v]) => "<span>" + swatch(v) + c + "</span>")
             .join("") + "<span>线宽表示收入绝对值</span>"
         : (visible.some((x) => x[2] > 0)
-            ? ramp(mode === 2 ? "增加" : "低 → 高", positive)
+            ? ramp("低 → 高", positive)
             : "") +
           (visible.some((x) => x[2] < 0)
-            ? ramp(mode === 2 ? "减少" : "负值", negative)
+            ? ramp("负值", negative)
             : "") +
           "<span>" +
           swatch("var(--land)") +

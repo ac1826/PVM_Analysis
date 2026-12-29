@@ -53,7 +53,6 @@ mobile.onchange = () => $("drawer").close();
 const ids = [
   "overview",
   "map",
-  "pvm",
   "products",
   "customers",
   "factories",
@@ -68,7 +67,7 @@ const navButton = (s, i) =>
   '" title="' +
   s +
   '">' +
-  icon(i) +
+  icon(i < 2 ? i : i + 1) +
   "<span>" +
   s +
   "</span></button>";
@@ -80,7 +79,7 @@ for (const id of ["rail", "drawer"]) {
         (s, i) =>
           (({
             0: '<div class="group">经营分析</div>',
-            3: '<div class="group">专项分析</div>',
+            2: '<div class="group">专项分析</div>',
           })[i] || "") + navButton(s, i),
       )
       .join("") +
@@ -94,12 +93,12 @@ $("search").oninput = () => {
     [...pages, ...themes]
       .map((s, i) =>
         (s + " " + (ids[i] || "主题")).toLowerCase().includes(q)
-          ? i < 7
+          ? i < pages.length
             ? navButton(s, i)
             : '<button data-theme-id="' +
-              (i - 7) +
+              (i - pages.length) +
               '">' +
-              icon(i + 3) +
+              icon(i - pages.length + 10) +
               s +
               "</button>"
           : "",
@@ -268,7 +267,7 @@ function draw() {
   monthLabel = y + " 年 " + m + " 月";
   $("period").innerHTML = icon(13) + monthLabel;
   pref("month", t);
-  const inside = tab === 6;
+  const inside = tab === 5;
   for (const o of $("city").options)
     o.disabled =
       o.index > 0 &&
@@ -298,8 +297,8 @@ function draw() {
       ),
     );
   $("kind").parentElement.hidden = $("revenue").parentElement.hidden =
-    tab === 6;
-  $("measure").hidden = ![0, 3, 4, 5].includes(tab);
+    tab === 5;
+  $("measure").hidden = ![0, 2, 3, 4].includes(tab);
   $("measure").innerHTML = ["收入", "净重"]
     .map(
       (n, i) =>
@@ -362,10 +361,9 @@ function draw() {
       ranking("销售通路", A[3]) +
       "</div>";
   if (tab === 1) body = lazyMap();
-  if (tab === 2) body = bridge();
-  if (tab === 3)
+  if (tab === 2)
     body += statsTable("产品大类", A[4]) + statsTable("产品细类", A[5]);
-  if (tab === 4) {
+  if (tab === 3) {
     body += box(
       "客户主档匹配",
       note(
@@ -375,7 +373,7 @@ function draw() {
       ),
     );
   }
-  if (tab === 4)
+  if (tab === 3)
     body +=
       box(
         "客户集中度",
@@ -389,7 +387,7 @@ function draw() {
             )
           : "<p>客户数不足，不单列。</p>",
       ) + statsTable("通路表现", A[3]);
-  if (tab === 5)
+  if (tab === 4)
     body += statsTable("工厂对标", A[1]) + statsTable("业务构成", A[2]);
   $("body").innerHTML = body;
   document.querySelectorAll("[data-stats]").forEach(mountTable);
@@ -403,7 +401,7 @@ $("reset").onclick = () => {
   document
     .querySelectorAll("#filters select:not(#month)")
     .forEach((s) => (s.selectedIndex = 0));
-  mode = field = metric = late = 0;
+  mode = field = metric = 0;
   ln = false;
   selected = "";
   draw();
