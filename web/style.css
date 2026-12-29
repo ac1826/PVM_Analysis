@@ -1022,15 +1022,6 @@ th[aria-sort="descending"] {
   white-space: nowrap;
 }
 
-#coverage {
-  color: var(--accent);
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 0 0 16px;
-  padding: 9px 13px;
-  background: var(--selected);
-  border-radius: 8px;
-}
 #filters {
   gap: 9px;
 }

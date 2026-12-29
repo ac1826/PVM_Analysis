@@ -269,21 +269,6 @@ function draw() {
   $("period").innerHTML = icon(13) + monthLabel;
   pref("month", t);
   const inside = tab === 6;
-  const units = Array.from($("city").options)
-    .slice(1)
-    .map((o) => o.value)
-    .filter((c) => views["14-" + c + "-全部业务"]);
-  let warning =
-    "可单列的销售单位：" +
-    units.join("、") +
-    "。小样本计入合计。跨月比较请保持范围一致。";
-  $("coverage").textContent = inside
-    ? [
-        internal.some((r) => r[1] === "转调理") ? "" : "本月缺少转调理原料表。",
-        internal.some((r) => r[1] === "调拨") ? "" : "本月未提供调拨记录。",
-        "内部流转与销售分开统计，缺失项不补零。",
-      ].join("")
-    : warning;
   for (const o of $("city").options)
     o.disabled =
       o.index > 0 &&
@@ -353,9 +338,6 @@ function draw() {
     $("body").setAttribute("aria-busy", "false");
     return;
   }
-  if (!Object.keys(A[0]).length)
-    $("coverage").textContent +=
-      " 每日分组均未达到公开展示门槛，仅显示月度指标。";
   const kpi = cards(
     ["销售收入", "销售净重", "加权均价", "往来客户", "销售 SKU"].map((n, i) => [
       n,
