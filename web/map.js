@@ -89,7 +89,10 @@ function mapPage() {
       }) +
       ">返回全国</button>";
   let head = '<div class="tools">' + tools + "</div>";
-  if (mode === 2) head += note("11 月 16–30 日对比 1–15 日，按区域独立拆分。");
+  if (mode === 2)
+    head += note(
+      monthLabel + " 16–" + days + " 日对比 1–15 日，按区域独立拆分。",
+    );
   const pick = buckets.find((x) => x[0] === selected);
   if (pick)
     head +=
@@ -128,11 +131,19 @@ function mapPage() {
     labels = "",
     arcs = "";
   const anchors = {
+    津京商超: [117.2, 39.12],
+    沧州: [116.84, 38.3],
     大连: geo[1].find((x) => x[0] === "大连市")[1],
     铁岭: geo[1].find((x) => x[0] === "铁岭市")[1],
     蚌埠: geo[2].find((x) => x[0] === "蚌埠市")[1],
   };
-  const colors = { 大连: "#1161c5", 铁岭: "#008870", 蚌埠: "#cf6314" };
+  const colors = {
+    津京商超: "#ce3d81",
+    沧州: "#9d4edd",
+    大连: "#1161c5",
+    铁岭: "#008870",
+    蚌埠: "#cf6314",
+  };
   for (const [n, p, polys] of shape) {
     let value = dict.get(n),
       has = dict.has(n);
@@ -182,9 +193,9 @@ function mapPage() {
       for (let [c, g] of Object.entries(known.find((v) => v[0] === n)[1][2])) {
         let [u, v] = xy(anchors[c]),
           amt = g;
-        if (ln && c === "蚌埠") {
+        if (ln && ["沧州", "蚌埠", "津京商超"].includes(c)) {
           u = 125;
-          v = 525;
+          v = c === "津京商超" ? 420 : c === "沧州" ? 355 : 525;
         }
         let bend = Math.max(18, Math.hypot(x - u, y - v) * 0.21);
         let d =
@@ -224,7 +235,10 @@ function mapPage() {
   }
   if (mode === 1)
     for (let c of new Set(known.flatMap((x) => Object.keys(x[1][2])))) {
-      let [u, v] = ln && c === "蚌埠" ? [125, 525] : xy(anchors[c]);
+      let [u, v] =
+        ln && ["沧州", "蚌埠", "津京商超"].includes(c)
+          ? [125, c === "津京商超" ? 420 : c === "沧州" ? 355 : 525]
+          : xy(anchors[c]);
       labels +=
         '<circle cx="' +
         u +
@@ -236,7 +250,8 @@ function mapPage() {
         txt(
           u + 10,
           v - 8,
-          c + (ln && c === "蚌埠" ? "（省外）" : ""),
+          c +
+            (ln && ["沧州", "蚌埠", "津京商超"].includes(c) ? "（省外）" : ""),
           colors[c],
           "start",
         );
@@ -252,10 +267,10 @@ function mapPage() {
     arcs +
     labels +
     "</g></svg>";
-  const legend = !known.length
-    ? "当前记录无可定位地区。"
+  const legend = !known.some((x) => Number.isFinite(x[2]))
+    ? "当前范围没有可单列的地区或可比值。"
     : mode === 1
-      ? "蓝色为大连，绿色为铁岭，橙色为蚌埠。线宽表示收入绝对值，走向仅示意销售归属。"
+      ? "蓝色为大连，绿色为铁岭，橙色为蚌埠，紫色为沧州，粉色为津京商超（天津示意点）。线宽表示收入绝对值，走向仅示意销售归属。"
       : (mode === 2
           ? "绿色增加，红色减少。灰色未单列或缺少可比期。"
           : "蓝色越深数值越大，负值用红色，灰色未单列或均价不可算。") +

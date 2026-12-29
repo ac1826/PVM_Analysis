@@ -1021,3 +1021,38 @@ th[aria-sort="descending"] {
 .brand small {
   white-space: nowrap;
 }
+
+#coverage {
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+  padding: 9px 13px;
+  background: var(--selected);
+  border-radius: 8px;
+}
+#filters {
+  gap: 9px;
+}
+#filters select {
+  min-width: 0;
+}
+#month {
+  max-width: 135px;
+}
+#period {
+  white-space: nowrap;
+}
+@container (max-width:605px) {
+  #month {
+    max-width: none;
+  }
+  #measure {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  #reset {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}

@@ -33,7 +33,7 @@ const pages = [
   "PVM 差异",
   "产品分析",
   "客户与通路",
-  "三地对标",
+  "工厂对标",
   "转调理与调拨",
 ];
 const act = (fn) => 'data-action="' + (actions.push(fn) - 1) + '"';
@@ -89,7 +89,7 @@ function spark(v, c) {
     .map((x, i) =>
       Number.isFinite(x)
         ? (Number.isFinite(v[i - 1]) ? "L" : "M") +
-          (i * 99) / 29 +
+          (i * 99) / (days - 1) +
           "," +
           (29 - (25 * (x - lo)) / (hi - lo || 1))
         : "",

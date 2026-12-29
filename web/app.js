@@ -4,11 +4,11 @@ const mobile = matchMedia("(max-width:900px)"),
 const themes = ["浅色", "深色", "跟随系统"];
 function pref(key, v) {
   try {
-    const storage = ["page", "scope"].includes(key)
+    const storage = ["page", "scope", "month"].includes(key)
       ? sessionStorage
       : localStorage;
-    if (v === undefined) return storage.getItem("pvm-" + key);
-    storage.setItem("pvm-" + key, v);
+    if (v === undefined) return storage.getItem("pvm-period-" + key);
+    storage.setItem("pvm-period-" + key, v);
   } catch {}
 }
 function theme(i) {
@@ -225,6 +225,7 @@ function lazyMap() {
     });
   return note("正在加载地图…");
 }
+let days, monthLabel, allViews, allFlows;
 const filterIds = ["city", "kind", "revenue"];
 try {
   const values = JSON.parse(pref("scope"));
@@ -239,7 +240,43 @@ try {
   }
 } catch {}
 function draw() {
-  if (!views) return;
+  if (!allViews) return;
+  const t = $("month").value;
+  views = allViews[t];
+  internal = (allFlows[t] || []).filter((r) => r[1] !== "转食品厂");
+  const [y, m] = t.split("-").map(Number);
+  days = new Date(y, m, 0).getDate();
+  monthLabel = y + " 年 " + m + " 月";
+  $("period").innerHTML = icon(13) + monthLabel;
+  pref("month", t);
+  const inside = tab === 6;
+  const units = Array.from($("city").options)
+    .slice(1)
+    .map((o) => o.value)
+    .filter((c) => views["14-" + c + "-全部业务"]);
+  let warning =
+    "可单列的销售单位：" +
+    units.join("、") +
+    "。小样本计入合计。跨月比较请保持范围一致。";
+  $("coverage").textContent = inside
+    ? [
+        internal.some((r) => r[1] === "转调理") ? "" : "本月缺少转调理原料表。",
+        internal.some((r) => r[1] === "调拨") ? "" : "本月未提供调拨记录。",
+        "内部流转与销售分开统计，缺失项不补零。",
+      ].join("")
+    : warning;
+  for (const o of $("city").options)
+    o.disabled =
+      o.index > 0 &&
+      !(inside
+        ? internal.some((r) => r[0] === o.value)
+        : views["14-" + o.value + "-全部业务"]);
+  if ($("city").selectedOptions[0]?.disabled) $("city").selectedIndex = 0;
+  if (!inside) {
+    for (const o of $("kind").options)
+      o.disabled = !views["14-" + $("city").value + "-" + o.value];
+    if ($("kind").selectedOptions[0]?.disabled) $("kind").selectedIndex = 0;
+  }
   pref(
     "scope",
     JSON.stringify([...filterIds.map((id) => $(id).value), metric]),
@@ -272,19 +309,52 @@ function draw() {
     )
     .join("");
   A = views[[$("revenue").value, $("city").value, $("kind").value].join("-")];
+  if (inside) {
+    const rows = internal.filter(
+      (r) => $("city").value === "全部工厂" || r[0] === $("city").value,
+    );
+    $("body").innerHTML =
+      box(
+        "月度内部流转",
+        rows.length
+          ? table(
+              ["工厂", "业务", "净量", "单位"],
+              rows.map(([c, k, v, u]) => [
+                c,
+                k.replace("（箱）", ""),
+                v === null ? "不足 5 行，未单列" : fmt(v),
+                u,
+              ]),
+            )
+          : note("没有可展示的流转记录，不能据此认定数量为零。"),
+      ) +
+      note(
+        "转调理按报表批次与文件名归月，转出数量暂按千克折吨。调拨按记账日期，箱数不折算为吨。蚌埠转食品厂表仅用于核对，避免与调拨重复。",
+      );
+    $("body").setAttribute("aria-busy", "false");
+    return;
+  }
+  if (!Object.keys(A[0]).length)
+    $("coverage").textContent +=
+      " 每日分组均未达到公开展示门槛，仅显示月度指标。";
   const kpi = cards(
     ["销售收入", "销售净重", "加权均价", "往来客户", "销售 SKU"].map((n, i) => [
       n,
       fmt(A.total[i], i > 2 ? 0 : 2),
       ["万元", "吨", "元 / kg", "售达方 · 家", "物料 · 个"][i],
-      Array.from({ length: 30 }, (_, d) => A[0][d + 1]?.[i]),
+      Array.from({ length: days }, (_, d) => A[0][d + 1]?.[i]),
     ]),
   );
   let body = kpi;
   if (tab === 0)
     body +=
       '<div class="grid">' +
-      trend() +
+      (Object.keys(A[0]).length
+        ? trend()
+        : box(
+            "每日销售趋势",
+            note("各日少于 5 行或不足 2 名客户，不单列日趋势。"),
+          )) +
       factory() +
       '</div><div class="grid half">' +
       ranking("产品大类", A[4]) +
@@ -295,21 +365,13 @@ function draw() {
   if (tab === 3)
     body += statsTable("产品大类", A[4]) + statsTable("产品细类", A[5]);
   if (tab === 4) {
-    const [count, matched, missing] = A.customers;
     body += box(
       "客户主档匹配",
-      table(
-        ["销售行数", "已匹配行数", "待核对行数", "匹配率"],
-        [
-          [
-            fmt(count, 0),
-            fmt(matched, 0),
-            fmt(missing, 0),
-            (missing ? fmt((100 * matched) / count, 4) : "100") + "%",
-          ],
-        ],
+      note(
+        "本期销售 " +
+          fmt(A.customers[0], 0) +
+          " 行。数据目录没有完整客户主档，无法核算匹配率。客户数及集中度按销售凭证中的售达方编码统计。",
       ),
-      "同厂同编码以生肉为准，调理品补缺",
     );
   }
   if (tab === 4)
@@ -328,22 +390,6 @@ function draw() {
       ) + statsTable("通路表现", A[3]);
   if (tab === 5)
     body += statsTable("工厂对标", A[1]) + statsTable("业务构成", A[2]);
-  if (tab === 6)
-    body =
-      box(
-        "月度内部流转",
-        table(
-          ["工厂", "业务", "净量 / 吨"],
-          internal
-            .filter(
-              (r) => $("city").value === "全部工厂" || r[0] === $("city").value,
-            )
-            .map(([c, k, x]) => [c, k, fmt(x)]),
-        ),
-      ) +
-      note(
-        "不计入销售。调拨少于 5 行时不单列，大连未提供调拨表。转调理数量暂按千克折算。",
-      );
   $("body").innerHTML = body;
   document.querySelectorAll("[data-stats]").forEach(mountTable);
   $("body").setAttribute("aria-busy", "false");
@@ -354,7 +400,7 @@ $("filters").onchange = () => {
 };
 $("reset").onclick = () => {
   document
-    .querySelectorAll("#filters select")
+    .querySelectorAll("#filters select:not(#month)")
     .forEach((s) => (s.selectedIndex = 0));
   mode = field = metric = late = 0;
   ln = false;
@@ -371,7 +417,10 @@ new ResizeObserver(() => {
 }).observe($("content"));
 unpack(payload)
   .then((data) => {
-    [views, internal] = data;
+    [allViews, allFlows] = data;
+    const keys = Object.keys(allViews).sort().reverse();
+    keys.forEach((t) => $("month").add(new Option(t, t)));
+    if (keys.includes(pref("month"))) $("month").value = pref("month");
     draw();
   })
   .catch((err) => {

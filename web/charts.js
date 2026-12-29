@@ -12,7 +12,7 @@ function svg(s, h = 262, width = 800) {
 }
 let narrow = false;
 function trend() {
-  let values = Array.from({ length: 30 }, (_, i) => [
+  let values = Array.from({ length: days }, (_, i) => [
     i + 1,
     A[0][i + 1]?.[metric] ?? NaN,
     A[0][i + 1]?.[2] ?? NaN,
@@ -92,7 +92,8 @@ function trend() {
   });
   values.forEach(([d, v, p], i) => {
     const label =
-      "11 月 " +
+      monthLabel +
+      " " +
       d +
       " 日　" +
       (Number.isFinite(v)
@@ -174,7 +175,13 @@ function factory() {
     items.reduce((s, [, r]) => s + r[metric], 0) <= total + 0.02;
   const list = items
     .map(([name, r], i) => {
-      const color = ["var(--bar)", "var(--positive)", "var(--third)"][i],
+      const color = [
+          "var(--bar)",
+          "var(--positive)",
+          "var(--third)",
+          "#db8530",
+          "#ce3d81",
+        ][i],
         pct = ratio ? (100 * r[metric]) / total : 0;
       arcs +=
         '<circle cx="60" cy="60" r="50" stroke="' +
@@ -224,7 +231,10 @@ function factory() {
 function bridge() {
   let tools =
     '<div class="tools"><div class="segments">' +
-    ["1–15 日 → 16–30 日", "17–23 日 → 24–30 日"]
+    [
+      `1–15 日 → 16–${days} 日`,
+      `${days - 13}–${days - 7} 日 → ${days - 6}–${days} 日`,
+    ]
       .map(
         (s, i) =>
           '<button aria-pressed="' +
@@ -237,7 +247,10 @@ function bridge() {
       )
       .join("") +
     "</div></div>";
-  if (!A.pvm[late]) return tools + note("可比记录不足");
+  if (!A.pvm[late])
+    return (
+      tools + note("对比期没有足够的可公开记录。请切换对比区间或扩大筛选范围。")
+    );
   let [begin, end, delta, ...effects] = A.pvm[late].map((x) => x * 10000);
   let names = ["销量 V", "结构 M", "价格 P", "新增", "退出", "退货及调整"],
     steps = [begin, ...effects, end],

@@ -102,6 +102,6 @@ for city,g in groups(flows,0).items():
 obj=json.dumps([views,geo,internal],ensure_ascii=False,separators=(',',':'),allow_nan=False)
 for i in [6,7,8,9,11]:
     assert not any(('"'+str(x)+'"') in obj for x in set(r[i] for r in sales) if len(str(x))>=5)
-(root/'analytics.json.gz').write_bytes(gzip.compress(obj.encode(),mtime=0))
+(root/'outputs'/'legacy-single-month.json.gz').write_bytes(gzip.compress(obj.encode(),mtime=0))
 print(len(views),views['14-全部工厂-全部业务']['total'])
 

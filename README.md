@@ -1,6 +1,6 @@
 # PVM 销售经营分析
 
-三地 2026 年 11 月离线看板。使用 Python 3.10+ 和 openpyxl 3.1。原始工作簿和生成文件均留在本地。
+公开版覆盖 2025 年 1 月至 2026 年 11 月，见下方 Streamlit 说明。以下为原三地 2026 年 11 月内部离线看板。使用 Python 3.10+ 和 openpyxl 3.1。原始工作簿和生成文件均留在本地。
 
 ## 生成方法
 
@@ -43,8 +43,10 @@ python audit.py "D:\输入目录"
 
 Community Cloud 从 main 分支的 streamlit_app.py 打开经营总览，不需要选择文件或访问参数。与上文内部离线版不同，线上只读取 analytics.json.gz 中的汇总分析结果，不提供数据导出、客户名单或单据查询。公开显示的汇总值也可被复制。销售分组少于五行或不足两名客户时不单列，内部流转少于五行不单列。月度总数保留这些记录，分组显示合计可能不同。PVM 支持上下半月和末两周比较。
 
-更新时在本地生成并核验 V2 离线版，然后运行 python publish_summary.py。复核汇总快照后更新 analytics.json.gz，不提交原始数据和内部离线报告。安装 requirements.txt 后运行 streamlit run streamlit_app.py 即可预览。
+多月版本使用年月选择器，默认显示最新可用月。2025 年 1–12 月含四厂，津京商超按来源单列。2026 年 1–3 月含四厂，4–11 月为大连、铁岭、蚌埠。小样本计入总体，不单列。跨月比较请先选同一工厂和业务。客户数按交易售达方计算，本批次没有完整客户档案，不沿用历史主档匹配率。
 
-公开版采用可折叠导航和移动抽屉。Ctrl / ⌘ + K 搜索页面或主题，Ctrl / ⌘ + B 切换导航。浅色、深色与跟随系统按浏览器保存。刷新恢复当前会话的页面、工厂、业务、收入口径及收入或净重选择。查看[对标方案、源码依据与验收记录](docs/dashboard-review.md)。
+汇总包结构为按年月分组的销售视图、地图边界和按年月分组的内部流转。每月视图键仍为收入列、工厂、业务。PVM 前后半月以 15 日为界，末两周按当月最后一天倒推。更新时用内部多月生成程序核验文件、重复凭证、销售与流转控制数，再替换 analytics.json.gz。旧版 publish_summary.py 只生成单月测试包。原始数据和内部核查文件留在本地。安装 requirements.txt 后运行 streamlit run streamlit_app.py 即可预览。
+
+公开版采用可折叠导航和移动抽屉。Ctrl / ⌘ + K 搜索页面或主题，Ctrl / ⌘ + B 切换导航。浅色、深色与跟随系统按浏览器保存。刷新恢复当前会话的页面、月份、工厂、业务、收入口径及收入或净重选择。查看[对标方案、源码依据与验收记录](docs/dashboard-review.md)。
 
 页面外壳在 analytics.html，样式与模块在 web/。修改后用 streamlit run streamlit_app.py --server.port 8503 启动。另开终端，在 Node 能解析 playwright 且已安装 Edge 的环境执行 node tests/dashboard.cjs。可用环境变量 PVM_URL 覆盖本地测试地址，BROWSER_CHANNEL 选择浏览器通道。

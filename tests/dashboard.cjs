@@ -1,6 +1,6 @@
 const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
-const [views] = JSON.parse(
+const [months] = JSON.parse(
   require("zlib").gunzipSync(require("fs").readFileSync("analytics.json.gz")),
 );
 (async () => {
@@ -32,6 +32,29 @@ const [views] = JSON.parse(
       if (process.env.PVM_SHOTS)
         await page.screenshot({ path: "outputs/" + name + ".png" });
     };
+    const keys = Object.keys(months).sort().reverse();
+    assert.deepEqual(
+      await l("#month option").evaluateAll((options) =>
+        options.map((o) => o.value),
+      ),
+      keys,
+    );
+    for (const month of keys) {
+      await l("#month").selectOption(month);
+      const total = months[month]["14-全部工厂-全部业务"].total;
+      assert.deepEqual(
+        (await l(".big").allTextContents()).map((x) =>
+          Number(x.replaceAll(",", "")),
+        ),
+        total,
+      );
+      assert.equal(
+        await l(".hit").count(),
+        new Date(+month.slice(0, 4), +month.slice(5), 0).getDate(),
+      );
+    }
+    await l("#month").selectOption(keys[0]);
+    const views = months[keys[0]];
     await snap("day");
     await click("#collapse");
     assert.equal(await l("html").getAttribute("data-compact"), "true");
@@ -50,7 +73,7 @@ const [views] = JSON.parse(
           });
     for (const [key, a] of Object.entries(views)) {
       const [rev, city, kind] = key.split("-");
-      for (const [id, val] of Object.entries({ revenue: rev, kind, city }))
+      for (const [id, val] of Object.entries({ revenue: rev, city, kind }))
         await l("#" + id).selectOption(val);
       assert.deepEqual(
         await l(".big").allTextContents(),

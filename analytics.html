@@ -18,23 +18,24 @@
 <button class="square" id="info" title="指标口径" aria-label="指标口径"></button>
 </header>
 <main id="content" tabindex="-1">
-<div class="pagehead"><h1 id="heading">经营总览</h1><div id="period">2026 年 11 月</div></div>
+<div class="pagehead"><h1 id="heading">经营总览</h1><div id="period"></div></div>
 <form id="filters">
-<label>工厂<select id="city"><option>全部工厂</option><option>大连</option><option>铁岭</option><option>蚌埠</option></select></label>
+<label>年月<select id="month"></select></label>
+<label>工厂<select id="city"><option>全部工厂</option><option>大连</option><option>铁岭</option><option>蚌埠</option><option>沧州</option><option>津京商超</option></select></label>
 <label>业务<select id="kind"><option>全部业务</option><option>生肉</option><option>调理品</option></select></label>
 <label>收入口径<select id="revenue"><option value="14">收入-折让</option><option value="15">净收入</option></select></label>
 <button type="button" id="reset">重置</button><div class="spacer"></div><div id="measure" class="segments" role="group" aria-label="分析指标"></div>
-</form>
-<div id="body" aria-busy="true">正在加载 11 月汇总…</div>
+</form><div id="coverage" role="status"></div>
+<div id="body" aria-busy="true">正在加载 月度汇总…</div>
 </main></div>
 <dialog id="commands" aria-label="搜索页面"><input id="search" type="search" aria-label="搜索页面或主题" placeholder="搜索页面或主题"><div id="results"></div></dialog>
 <dialog id="rules" aria-labelledby="rulesTitle">
 <div class="title"><h2 id="rulesTitle">指标口径</h2><button data-close>关闭</button></div>
-<p>销售按 11 月单据日期、净重及选定收入汇总。退货和调整保留原符号。均价为总收入除以总净重，净重非正时不显示。</p>
-<p>客户和 SKU 分别按售达方、物料编码去重。客户档案按工厂和客户编码匹配，生肉优先，调理品补缺。未匹配订单保留在销售统计中。</p>
+<p>销售按所选月份的单据日期、净重及选定收入汇总。退货和调整保留原符号。均价为总收入除以总净重，净重非正时不显示。</p>
+<p>客户和 SKU 分别按售达方、物料编码去重。未提供客户主档，客户按交易售达方统计。销售通路取客户组 1，去掉 PVM 前缀。</p>
 <p>分组少于 5 行或不足 2 个客户时不单列，汇总包含这些交易。空缺表示未单列或无法计算。每日趋势与排名使用相同指标。</p>
 <p>区域 PVM 在各区内独立计算。流向线表示销售归属。内部调拨及转调理不计入销售。</p>
-</dialog>
+<p>2025 年 1–12 月含大连、铁岭、蚌埠及沧州，津京商超按原表单列。2026 年 1–3 月销售含沧州，4–11 月覆盖大连、铁岭、蚌埠，均含生肉和调理品销售。月份按有效销售凭证开放，不同月份的工厂和业务范围可能不同。</p><p>收入及净重按全表凭证明细汇总，不沿用源表筛选小计。上下半月以 15 日分界，末两周按月末倒推 14 天。</p></dialog>
 <div id="tip" hidden role="status"></div>
 <script type="module">
 const payload="/*VIEWS*/", geometry="/*GEO*/";
